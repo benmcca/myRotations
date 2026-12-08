@@ -28,6 +28,9 @@
       "react-app/jest"
     ]
   },
+  "overrides": {
+    "websocket-driver": "0.8.3"
+  },
   "browserslist": {
     "production": [
       ">0.2%",

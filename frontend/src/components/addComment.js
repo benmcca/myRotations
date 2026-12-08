@@ -30,7 +30,7 @@ const AddComment = ({ user }) => {
   };
 
   const saveComment = () => {
-    if (comment != "") {
+    if (comment !== "") {
       var data = {
         comment: comment,
         name: user.name,
@@ -94,7 +94,7 @@ const AddComment = ({ user }) => {
       />
       <div className="centered">
         <div className="addCommentSong">
-          <img className="addCommentImage" src={imageURL} />
+          <img className="addCommentImage" src={imageURL} alt={song.trackName} />
           <div className="addCommentInfoSection">
             <h3 className="addcommentSongInfoh3">
               {song.collectionCensoredName}
