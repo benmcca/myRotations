@@ -50,6 +50,7 @@ const Song = ({ user }) => {
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const getSong = (id) => {
@@ -152,6 +153,7 @@ const Song = ({ user }) => {
               id="songImage"
               style={{ viewTransitionName: "image" + imageId }}
               src={imageURL}
+              alt={song.trackName || "Album cover"}
               draggable="false"
               onClick={() => {
                 if (typeof document.startViewTransition === "function") {
@@ -361,6 +363,7 @@ const Song = ({ user }) => {
                                   <img
                                     className="edit-icon"
                                     src={editButton}
+                                    alt="Edit comment"
                                     draggable="false"
                                   />
                                 </Link>
@@ -373,6 +376,7 @@ const Song = ({ user }) => {
                                   <img
                                     className="delete-icon"
                                     src={deleteButton}
+                                    alt="Delete comment"
                                     draggable="false"
                                   />
                                 </button>

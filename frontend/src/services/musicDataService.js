@@ -51,4 +51,5 @@ class MusicDataService {
     );
   }
 }
-export default new MusicDataService();
+const musicDataService = new MusicDataService();
+export default musicDataService;

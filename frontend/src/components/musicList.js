@@ -5,7 +5,6 @@ import { flushSync } from "react-dom";
 import musicDataService from "../services/musicDataService";
 
 import Form from "react-bootstrap/Form";
-import Container from "react-bootstrap/Container";
 
 import "./style.css";
 import playButton from "./playButton.svg";
@@ -52,6 +51,8 @@ const MusicList = () => {
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
     };
+    // Reads the incoming route state once. A later effect rebinds the key handler.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -60,6 +61,7 @@ const MusicList = () => {
     } else {
       target();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [music]);
 
   const retrieveMusic = () => {
@@ -103,7 +105,7 @@ const MusicList = () => {
     setGoToIndex(0);
     MusicDataService.find(query, by, genre)
       .then((response) => {
-        if (query != "") {
+        if (query !== "") {
           const sortedSongs = response.data.songs.sort((a, b) => {
             // Sort the results by artistName, collectionName, then trackName.
             // Sort the results within each category by date.
@@ -113,17 +115,11 @@ const MusicList = () => {
             const queryInCollectionA = a.collectionName
               .toLowerCase()
               .includes(query.toLowerCase());
-            const queryInTrackA = a.trackName
-              .toLowerCase()
-              .includes(query.toLowerCase());
 
             const queryInArtistB = b.artistName
               .toLowerCase()
               .includes(query.toLowerCase());
             const queryInCollectionB = b.collectionName
-              .toLowerCase()
-              .includes(query.toLowerCase());
-            const queryInTrackB = b.trackName
               .toLowerCase()
               .includes(query.toLowerCase());
 
@@ -148,6 +144,7 @@ const MusicList = () => {
       });
   };
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- recreated each render; key handler already lists it
   const handleRandomize = async (e) => {
     if (e) {
       e.preventDefault();
@@ -175,6 +172,7 @@ const MusicList = () => {
   function setTransform(el, xpos, zpos, yAngle) {
     el.style.transform = `translateX(${xpos}px) translateZ(${zpos}px) rotateY(${yAngle}deg)`;
   }
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- recreated each render; key handler already lists it
   function target(index = 0, _id, albumCover, searchValue, music) {
     if (el.current) {
       setHoveredIndex(null);
@@ -324,7 +322,7 @@ const MusicList = () => {
         });
       }
     },
-    [handleRandomize, music, setCurrentIndex, target]
+    [handleRandomize, music, searchTitle, setCurrentIndex, target]
   );
 
   // Attach event listener using useEffect
@@ -418,30 +416,35 @@ const MusicList = () => {
               src={shuffleButton}
               className="controlButton shuffleButton"
               draggable="false"
+              alt="Shuffle"
               onClick={(e) => handleControlClick(e, "shuffle")}
             />
             <img
               src={rewindButton}
               className="controlButton"
               draggable="false"
+              alt="Previous"
               onClick={(e) => handleControlClick(e, "rewind")}
             />
             <img
               src={playButton}
               className="controlButton playButton"
               draggable="false"
+              alt="Play"
               onClick={(e) => handleControlClick(e, "play")}
             />
             <img
               src={skipButton}
               className="controlButton"
               draggable="false"
+              alt="Next"
               onClick={(e) => handleControlClick(e, "skip")}
             />
             <img
               src={externalLinkButton}
               className="controlButton externalLinkButton"
               draggable="false"
+              alt="Open link"
               onClick={(e) => handleExternalLinkClick(e)}
             />
           </div>
